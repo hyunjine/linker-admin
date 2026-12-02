@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/*
+ * 관리자 콘솔 팔레트 — 모든 색은 이 파일에서만 정의한다.
+ * 기존 adminWeb (Kotlin/Wasm) 의 ui/Colors.kt 값을 그대로 옮겼다.
+ * 컴포넌트에서는 `bg-brand` · `text-ink-secondary` 처럼 토큰 이름으로만 쓴다.
+ */
+@theme {
+  /* 브랜드 · 상태 */
+  --color-brand: #0a84ff;
+  --color-on-brand: #ffffff;
+  --color-error: #ff3b30;
+  --color-danger: #e5484d;
+  --color-toast-success: #16a34a;
+  --color-toast-error: #dc2626;
+
+  /* 표면 */
+  --color-page: #f5f5fa;
+  --color-surface: #ffffff;
+  --color-field: #f5f5fa;
+  --color-neutral-fill: #ededf2;
+  --color-divider: #e5e5ea;
+  --color-topbar-divider: #ececee;
+  --color-card-shadow: rgb(0 0 0 / 0.06);
+
+  /* 로그인 화면 텍스트 */
+  --color-login-text: rgb(0 0 0 / 0.9);
+  --color-login-label: rgb(0 0 0 / 0.7);
+  --color-login-subtle: #8e8e93;
+  --color-login-placeholder: #7f7f86;
+  --color-checkbox-stroke: rgb(60 60 67 / 0.35);
+
+  /* 콘솔 텍스트 */
+  --color-ink: #111111;
+  --color-ink-secondary: #6b6b70;
+  --color-ink-tertiary: #9b9ba1;
+
+  /* 플랫폼 배지 */
+  --color-badge-ios-bg: #e5e5ea;
+  --color-badge-ios-text: #1c1c1e;
+  --color-badge-android-bg: #dff5e3;
+  --color-badge-android-text: #2e7d32;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn/ui 시맨틱 변수 — 위 팔레트를 참조해 매핑한다. 다크 모드는 쓰지 않는다. */
+:root {
+  --background: var(--color-page);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-on-brand);
+  --secondary: var(--color-field);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-field);
+  --muted-foreground: var(--color-ink-secondary);
+  --accent: var(--color-neutral-fill);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-divider);
+  --input: var(--color-divider);
+  --ring: var(--color-brand);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+  body {
+    @apply m-0 bg-background text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
