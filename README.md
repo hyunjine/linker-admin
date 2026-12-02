@@ -16,3 +16,8 @@ npm run dev                  # http://localhost:3000
 ## 서버
 
 Supabase 스키마 · RPC (`admin_list_accounts`) · Edge Function (`send-announcement`) 은 linker-iOS 레포에서 관리한다.
+
+## 배포
+
+`main` 에 push 되면 `.github/workflows/deploy-pages.yml` 이 빌드해서 https://hyunjine.github.io/linker-admin/ 에 올린다.
+레포 시크릿 `ADMIN_WEB_SUPABASE_URL` · `ADMIN_WEB_SUPABASE_ANON_KEY` · `ADMIN_WEB_ADMIN_UIDS` 가 필요하다.
