@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages 프로젝트 사이트 경로 (https://hyunjine.github.io/linker-admin/).
+  base: '/linker-admin/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
