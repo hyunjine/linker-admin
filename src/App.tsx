@@ -22,7 +22,7 @@ export default function App() {
       <HashRouter>
         <Routes>
           <Route path="/login" element={<Gate when="signedOut" redirectTo="/console"><LoginPage /></Gate>} />
-          <Route path="/console" element={<Gate when="admin" redirectTo="/login"><ConsolePage /></Gate>} />
+          <Route path="/console" element={<Gate when="admin" redirectTo="/login"><ConsolePage supabase={supabase} /></Gate>} />
           <Route path="*" element={<Navigate to="/console" replace />} />
         </Routes>
       </HashRouter>
